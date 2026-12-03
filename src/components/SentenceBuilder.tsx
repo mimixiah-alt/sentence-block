@@ -449,8 +449,16 @@ export function SentenceBuilder({
       </section>
 
       <section className="zone-section" aria-label="내 문장">
-        <div className="zone-header">
+        <div className="zone-header zone-header--listen">
           <h2 className="zone-title">내 문장</h2>
+          <button
+          type="button"
+          className="btn btn-listen btn-listen-inline"
+          onClick={handleListen}
+          disabled={assembledBlocks.length === 0}
+        >
+          🔊 내 문장 듣기
+        </button>
         </div>
 
         <div
@@ -532,14 +540,6 @@ export function SentenceBuilder({
       />
 
       <div className="action-bar">
-        <button
-          type="button"
-          className="btn btn-listen"
-          onClick={handleListen}
-          disabled={assembledBlocks.length === 0}
-        >
-          🔊 내 문장 듣기
-        </button>
 
         <button
           type="button"
