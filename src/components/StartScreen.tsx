@@ -18,6 +18,12 @@ export function StartScreen({
     <main className="screen start-screen">
       <div className="card start-card">
         <div className="badge-pill">세종학당 한국어 1 · 1과~7과 복습</div>
+        <p className="app-subtitle-bubble">
+          <span className="subtitle-icon" aria-hidden="true">
+            🧩
+          </span>
+          블록을 놓아 한국어 문장을 만들어 보세요!
+        </p>
         <h1 className="app-title title-blocks" aria-label="문장 블록">
           <span className="title-block title-block-blue" aria-hidden="true">
             문
@@ -33,10 +39,12 @@ export function StartScreen({
             록
           </span>
         </h1>
-        <p className="app-subtitle">블록을 놓아 한국어 문장을 만들어 보세요.</p>
 
-        <section className="language-picker" aria-label="뜻을 볼 언어 선택">
-          <p className="language-picker-label">뜻을 볼 언어를 고르세요</p>
+        <section className="language-picker" aria-label="나의 언어 선택">
+          <div className="language-picker-heading">
+            <p className="language-picker-label">나의 언어를 골라 주세요</p>
+            <p className="language-picker-sublabel">Choose your language</p>
+          </div>
           <div className="language-grid" role="group" aria-label="언어 목록">
             {LANGUAGE_OPTIONS.map((option) => (
               <button

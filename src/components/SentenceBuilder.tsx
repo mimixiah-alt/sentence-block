@@ -42,12 +42,12 @@ const BLOCK_TYPE_LABEL: Record<WordBlock['type'], string> = {
 };
 
 const ASSEMBLY_PLACEHOLDER_TEXT: Record<LanguageCode, string> = {
-  en: 'Place blocks from the block box below here to complete the sentence.',
-  ja: '下のブロックボックスからブロックをここに置いて、文を完成させてください。',
-  zh: '请把下面积木盒里的积木放到这里，完成句子。',
-  es: 'Coloca aquí los bloques de la caja de abajo para completar la oración.',
-  fr: 'Place ici les blocs de la boîte ci-dessous pour compléter la phrase.',
-  hi: 'नीचे के ब्लॉक बॉक्स से ब्लॉक यहाँ रखकर वाक्य पूरा कीजिए।',
+  en: 'Place blocks from the block box above here to complete the sentence.',
+  ja: '上のブロックボックスからブロックをここに置いて、文を完成させてください。',
+  zh: '请把上面积木盒里的积木放到这里，完成句子。',
+  es: 'Coloca aquí los bloques de la caja de arriba para completar la oración.',
+  fr: 'Place ici les blocs de la boîte ci-dessus pour compléter la phrase.',
+  hi: 'ऊपर के ब्लॉक बॉक्स से ब्लॉक यहाँ रखकर वाक्य पूरा कीजिए।',
 };
 
 const ZONE_HELPER_TEXT: Record<LanguageCode, string> = {
@@ -388,6 +388,59 @@ export function SentenceBuilder({
         <p className="prompt-english">{currentQuestion.meanings[language]}</p>
       </section>
 
+      <section className="zone-section" aria-label="블록 상자">
+        <div className="zone-header">
+          <h2 className="zone-title">블록 상자</h2>
+          <div className="legend-row compact">
+            <span className="legend-chip legend-N">명사</span>
+            <span className="legend-chip legend-P">조사</span>
+            <span className="legend-chip legend-V">동사</span>
+          </div>
+        </div>
+
+        <div
+          className={`drop-zone tray-zone ${
+            dragOverZone === 'tray' ? 'is-drag-over' : ''
+          } ${isSolved ? 'is-disabled' : ''}`}
+          aria-disabled={isSolved}
+          onDragOver={(e) => {
+            if (isSolved) return;
+            e.preventDefault();
+            setDragOverZone('tray');
+          }}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setDragOverZone(null);
+            }
+          }}
+          onDrop={handleTrayDrop}
+        >
+          {trayBlocks.length === 0 ? (
+            <p className="zone-placeholder">모든 블록을 사용했어요!</p>
+          ) : (
+            <div className="block-list">
+              {trayBlocks.map((block) => (
+                <button
+                  key={block.uid}
+                  type="button"
+                  draggable={!isSolved}
+                  disabled={isSolved}
+                  onClick={() => moveBlockToAssembly(block.uid, 'tray')}
+                  onDragStart={(e) => handleDragStart(e, block.uid, 'tray')}
+                  onDragEnd={clearDragState}
+                  className={`word-block block-${block.type} ${
+                    dragState?.uid === block.uid ? 'is-dragging' : ''
+                  }`}
+                  aria-label={`${block.text} (${BLOCK_TYPE_LABEL[block.type]}), 누르면 내 문장에 추가됩니다`}
+                >
+                  <span className="block-text">{block.text}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
       <section className="zone-section" aria-label="내 문장">
         <div className="zone-header">
           <h2 className="zone-title">내 문장</h2>
@@ -471,59 +524,6 @@ export function SentenceBuilder({
         }
         onNext={handleNextQuestion}
       />
-
-      <section className="zone-section" aria-label="블록 상자">
-        <div className="zone-header">
-          <h2 className="zone-title">블록 상자</h2>
-          <div className="legend-row compact">
-            <span className="legend-chip legend-N">명사</span>
-            <span className="legend-chip legend-P">조사</span>
-            <span className="legend-chip legend-V">동사</span>
-          </div>
-        </div>
-
-        <div
-          className={`drop-zone tray-zone ${
-            dragOverZone === 'tray' ? 'is-drag-over' : ''
-          } ${isSolved ? 'is-disabled' : ''}`}
-          aria-disabled={isSolved}
-          onDragOver={(e) => {
-            if (isSolved) return;
-            e.preventDefault();
-            setDragOverZone('tray');
-          }}
-          onDragLeave={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-              setDragOverZone(null);
-            }
-          }}
-          onDrop={handleTrayDrop}
-        >
-          {trayBlocks.length === 0 ? (
-            <p className="zone-placeholder">모든 블록을 사용했어요!</p>
-          ) : (
-            <div className="block-list">
-              {trayBlocks.map((block) => (
-                <button
-                  key={block.uid}
-                  type="button"
-                  draggable={!isSolved}
-                  disabled={isSolved}
-                  onClick={() => moveBlockToAssembly(block.uid, 'tray')}
-                  onDragStart={(e) => handleDragStart(e, block.uid, 'tray')}
-                  onDragEnd={clearDragState}
-                  className={`word-block block-${block.type} ${
-                    dragState?.uid === block.uid ? 'is-dragging' : ''
-                  }`}
-                  aria-label={`${block.text} (${BLOCK_TYPE_LABEL[block.type]}), 누르면 내 문장에 추가됩니다`}
-                >
-                  <span className="block-text">{block.text}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
 
       <div className="action-bar">
         <button
