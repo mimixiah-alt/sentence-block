@@ -391,11 +391,7 @@ export function SentenceBuilder({
       <section className="zone-section" aria-label="블록 상자">
         <div className="zone-header">
           <h2 className="zone-title">블록 상자</h2>
-          <div className="legend-row compact">
-            <span className="legend-chip legend-N">명사</span>
-            <span className="legend-chip legend-P">조사</span>
-            <span className="legend-chip legend-V">동사</span>
-          </div>
+          <span className="zone-helper">{ZONE_HELPER_TEXT[language]}</span>
         </div>
 
         <div
@@ -444,7 +440,11 @@ export function SentenceBuilder({
       <section className="zone-section" aria-label="내 문장">
         <div className="zone-header">
           <h2 className="zone-title">내 문장</h2>
-          <span className="zone-helper">{ZONE_HELPER_TEXT[language]}</span>
+          <div className="legend-row compact">
+            <span className="legend-chip legend-N">명사</span>
+            <span className="legend-chip legend-P">조사</span>
+            <span className="legend-chip legend-V">동사</span>
+          </div>
         </div>
 
         <div
