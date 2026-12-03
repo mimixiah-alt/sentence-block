@@ -388,21 +388,15 @@ export function SentenceBuilder({
         <p className="prompt-english">{currentQuestion.meanings[language]}</p>
       </section>
 
-      <p className="builder-guide-banner">
-        <span className="builder-guide-icon" aria-hidden="true">
-          👆
-        </span>
-        <span>{ZONE_HELPER_TEXT[language]}</span>
-      </p>
-
       <section className="zone-section" aria-label="블록 상자">
-        <div className="zone-header">
+        <div className="zone-header zone-header-tray">
           <h2 className="zone-title">블록 상자</h2>
-          <div className="legend-row compact">
-            <span className="legend-chip legend-N">명사</span>
-            <span className="legend-chip legend-P">조사</span>
-            <span className="legend-chip legend-V">동사</span>
-          </div>
+          <p className="zone-guide-inline">
+            <span className="builder-guide-icon" aria-hidden="true">
+              👆
+            </span>
+            <span>{ZONE_HELPER_TEXT[language]}</span>
+          </p>
         </div>
 
         <div
@@ -445,6 +439,12 @@ export function SentenceBuilder({
               ))}
             </div>
           )}
+        </div>
+
+        <div className="legend-row compact">
+          <span className="legend-chip legend-N">명사</span>
+          <span className="legend-chip legend-P">조사</span>
+          <span className="legend-chip legend-V">동사</span>
         </div>
       </section>
 
