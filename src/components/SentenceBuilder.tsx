@@ -51,12 +51,12 @@ const ASSEMBLY_PLACEHOLDER_TEXT: Record<LanguageCode, string> = {
 };
 
 const ZONE_HELPER_TEXT: Record<LanguageCode, string> = {
-  en: 'Drag or tap the blocks (tap a placed block to send it back)',
-  ja: 'ブロックをドラッグするか、タップしてください(置いたブロックをタップすると戻ります)',
-  zh: '拖动或点击积木(点击已放好的积木可以放回去)',
-  es: 'Arrastra o toca los bloques (toca un bloque colocado para devolverlo)',
-  fr: 'Fais glisser ou touche les blocs (touche un bloc placé pour le renvoyer)',
-  hi: 'ब्लॉक खींचकर रखें या टैप करें (रखे हुए ब्लॉक पर टैप करने से वह वापस चला जाएगा)',
+  en: 'Drag or tap the blocks. Tap a placed block to send it back.',
+  ja: 'ブロックをドラッグするか、タップしてください。置いたブロックをタップすると戻ります。',
+  zh: '拖动或点击积木。点击已放好的积木可以放回去。',
+  es: 'Arrastra o toca los bloques. Toca un bloque colocado para devolverlo.',
+  fr: 'Fais glisser ou touche les blocs. Touche un bloc placé pour le renvoyer.',
+  hi: 'ब्लॉक खींचकर रखें या टैप करें। रखे हुए ब्लॉक पर टैप करने से वह वापस चला जाएगा।',
 };
 
 
@@ -388,10 +388,21 @@ export function SentenceBuilder({
         <p className="prompt-english">{currentQuestion.meanings[language]}</p>
       </section>
 
+      <p className="builder-guide-banner">
+        <span className="builder-guide-icon" aria-hidden="true">
+          👆
+        </span>
+        <span>{ZONE_HELPER_TEXT[language]}</span>
+      </p>
+
       <section className="zone-section" aria-label="블록 상자">
         <div className="zone-header">
           <h2 className="zone-title">블록 상자</h2>
-          <span className="zone-helper">{ZONE_HELPER_TEXT[language]}</span>
+          <div className="legend-row compact">
+            <span className="legend-chip legend-N">명사</span>
+            <span className="legend-chip legend-P">조사</span>
+            <span className="legend-chip legend-V">동사</span>
+          </div>
         </div>
 
         <div
@@ -440,11 +451,6 @@ export function SentenceBuilder({
       <section className="zone-section" aria-label="내 문장">
         <div className="zone-header">
           <h2 className="zone-title">내 문장</h2>
-          <div className="legend-row compact">
-            <span className="legend-chip legend-N">명사</span>
-            <span className="legend-chip legend-P">조사</span>
-            <span className="legend-chip legend-V">동사</span>
-          </div>
         </div>
 
         <div
